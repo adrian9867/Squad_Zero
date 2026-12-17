@@ -41,7 +41,7 @@ class FileProcessor:
         "pdf", "doc", "docx", "txt", "rtf",
         "xlsx", "xls",
         "ppt", "pptx",
-        "jpg", "jpeg", "png", "gif", "webp", "bmp", "tiff", "md", 
+        "jpg", "jpeg", "png", "gif", "webp", "bmp", "tiff", "md",
         "epub",
     }
 

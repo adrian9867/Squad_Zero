@@ -14,6 +14,9 @@ Every stage of study is covered by a specific module.
 - **File Manager.** Dropbox style file management with a folder tree, previews, PDF handling, and AI summaries.
 - **Smart Note Analyzer.** Turns uploaded material into structured, reusable study notes.
 - **Quiz Generator.** AI generated quizzes with levels, scoring, history, and review.
+  - Quiz history includes scores, difficulty, completion time, dates, and pagination.
+  - Analytics include overall and difficulty-based performance, recent trends, top scores, and time statistics.
+  - Detailed review compares each answer with the correct answer; pass/fail uses a 50% threshold.
 - **Flashcards.** Flashcard decks for spaced repetition and memorisation.
 - **Pomodoro Timer.** A focus timer for study sessions.
 - **Tasks and Calendar.** A categorised task dashboard with due dates and an integrated calendar.

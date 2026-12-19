@@ -27,7 +27,7 @@ MERGE NOTE (dev_sandavi_M3 + develop):
 */
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { FilePlus } from 'lucide-react';
+import { FilePlus, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import FolderPanel from '../components/filemanager/FolderPanel';
 import FileList from '../components/filemanager/FileList';
 import FileViewer from '../components/filemanager/FileViewer';
@@ -79,6 +79,7 @@ const FileManagerPage = ({ activeView, setActiveView }) => {
 
   const [selectedFolder, setSelectedFolder] = useState(null);
   const [selectedFile, setSelectedFile] = useState(null);
+  const [folderPanelOpen, setFolderPanelOpen] = useState(true);
   const [files, setFiles] = useState({});
   const [folders, setFolders] = useState([]);
 
@@ -203,6 +204,7 @@ const FileManagerPage = ({ activeView, setActiveView }) => {
     }}>
       {activeView !== 'home' && (
         <FolderPanel
+          desktopCollapsed={!folderPanelOpen}
           selectedFolder={selectedFolder}
           selectedFile={selectedFile}
           onSelectFolder={(folder) => {
@@ -247,28 +249,40 @@ const FileManagerPage = ({ activeView, setActiveView }) => {
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => navigate('/files/create-note')}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  border: 'none',
-                  borderRadius: '12px',
-                  padding: '12px 16px',
-                  background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
-                  color: '#fff',
-                  fontWeight: 700,
-                  fontSize: '14px',
-                  cursor: 'pointer',
-                  boxShadow: '0 10px 22px rgba(79, 70, 229, 0.24)',
-                }}
-                title="Create Notes"
-              >
-                <FilePlus size={16} />
-                Create Notes
-              </button>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <button
+                  type="button"
+                  className="desktop-folder-toggle"
+                  onClick={() => setFolderPanelOpen((open) => !open)}
+                  aria-label={folderPanelOpen ? 'Collapse folder tree' : 'Reopen folder tree'}
+                  aria-expanded={folderPanelOpen}
+                  title={folderPanelOpen ? 'Collapse folder tree' : 'Reopen folder tree'}
+                >
+                  {folderPanelOpen ? <PanelLeftClose size={18} /> : <PanelLeftOpen size={18} />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/files/create-note')}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    border: 'none',
+                    borderRadius: '12px',
+                    padding: '12px 16px',
+                    background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
+                    color: '#fff',
+                    fontWeight: 700,
+                    fontSize: '14px',
+                    cursor: 'pointer',
+                    boxShadow: '0 10px 22px rgba(79, 70, 229, 0.24)',
+                  }}
+                  title="Create Notes"
+                >
+                  <FilePlus size={16} />
+                  Create Notes
+                </button>
+              </div>
             </div>
 
             {location.pathname !== '/files' && (

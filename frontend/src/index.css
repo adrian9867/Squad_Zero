@@ -123,6 +123,33 @@ table {
   display: none;
 }
 
+.desktop-folder-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(100, 116, 139, 0.24);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (min-width: 761px) {
+  .folder-panel--desktop-collapsed {
+    width: 0;
+    min-width: 0;
+    flex: 0 0 0;
+    margin-left: 0;
+    padding: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition: width 180ms ease, min-width 180ms ease, flex-basis 180ms ease, margin 180ms ease, padding 180ms ease, background-color 0.3s, box-shadow 0.3s;
+  }
+}
+
 @media (max-width: 760px) {
   html,
   body,
@@ -225,6 +252,10 @@ table {
     color: #1e293b;
     box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
     font-weight: 600;
+  }
+
+  .desktop-folder-toggle {
+    display: none;
   }
 
   .folder-panel-mobile-close {

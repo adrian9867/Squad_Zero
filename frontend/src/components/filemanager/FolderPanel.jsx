@@ -55,7 +55,7 @@ const resolveTextPayload = (file) => {
   return null;
 };
 
-const FolderPanel = ({ selectedFolder, onSelectFolder, onSelectFile, onFolderDelete }) => {
+const FolderPanel = ({ selectedFolder, onSelectFolder, onSelectFile, onFolderDelete, desktopCollapsed = false }) => {
  const { theme, isDark } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { userScope, loading: userLoading } = useSupabaseUser();
@@ -773,7 +773,9 @@ const FolderPanel = ({ selectedFolder, onSelectFolder, onSelectFile, onFolderDel
     )}
     <div
       id="workspace-folder-panel"
-      className={`folder-panel${mobileOpen ? ' folder-panel--mobile-open' : ''}`}
+      className={`folder-panel${mobileOpen ? ' folder-panel--mobile-open' : ''}${desktopCollapsed ? ' folder-panel--desktop-collapsed' : ''}`}
+      aria-hidden={desktopCollapsed && !mobileOpen}
+      inert={desktopCollapsed && !mobileOpen}
       style={{
         backgroundColor: theme.colors.bg.secondary,
         boxShadow: theme.isDark ? '0 4px 24px rgba(0,0,0,0.3)' : '0 4px 24px rgba(0,0,0,0.08)',

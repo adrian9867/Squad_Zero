@@ -256,6 +256,7 @@ const AppLayout = () => {
   
    return (
   <div
+    className="app-shell"
     style={{
       display: 'flex',
       height: '100vh',
@@ -294,7 +295,7 @@ const AppLayout = () => {
       )}
 
       {/* Page content — scrollable */}
-      <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden' }}>
+      <div className={showWorkspacePanel ? 'app-content app-content--with-tree' : 'app-content'} style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden' }}>
         <Suspense fallback={<PageLoader />}>
           <Routes>
             {/* Member 1 - Auth */}

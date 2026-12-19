@@ -42,8 +42,9 @@ export function SignupForm() {
   const [isSuccess, setIsSuccess] = useState(false);
 
   const handleGoogleSignIn = () => {
-    const url = `${window.location.origin}${config.oauth.googleAuthUrl}`;
-    console.log('Redirecting to Google login through proxy:', url);
+    const backendUrl = config.apiBaseUrl || 'https://squad-zero-1.onrender.com';
+    const url = new URL(config.oauth.googleAuthUrl, backendUrl).toString();
+    console.log('Redirecting to Google signup:', url);
     window.location.assign(url);
   };
 

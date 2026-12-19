@@ -104,3 +104,213 @@ table {
 @media print {
   body { background: white; }
 }
+
+.folder-panel {
+  width: 280px;
+  min-width: 280px;
+  height: 100vh;
+  margin: 0 0 0 8px;
+  padding: 20px 0;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.mobile-folder-trigger,
+.folder-panel-backdrop,
+.folder-panel-mobile-close {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-width: 0;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    width: 100%;
+    height: 100dvh !important;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .app-navigation-rail {
+    position: fixed !important;
+    z-index: 80;
+    inset: auto 0 0;
+    width: 100% !important;
+    height: calc(60px + env(safe-area-inset-bottom)) !important;
+    padding: 4px 8px env(safe-area-inset-bottom) !important;
+    flex-direction: row !important;
+    justify-content: flex-start;
+    gap: 6px !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background: #1e1e2e;
+    scrollbar-width: none;
+  }
+
+  .app-navigation-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .app-rail-logo,
+  .app-rail-settings {
+    display: none !important;
+  }
+
+  .app-navigation-rail .app-rail-item {
+    width: 46px !important;
+    height: 46px !important;
+    flex: 0 0 46px;
+  }
+
+  .app-content {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
+  }
+
+  .folder-panel {
+    position: fixed;
+    z-index: 101;
+    inset: 0 auto 0 0;
+    width: min(320px, calc(100vw - 48px)) !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    border-radius: 0 16px 16px 0 !important;
+    transform: translateX(-105%);
+    overflow-y: auto;
+    transition: transform 180ms ease-out, background-color 0.3s, box-shadow 0.3s !important;
+  }
+
+  .folder-panel--mobile-open {
+    transform: translateX(0);
+  }
+
+  .folder-panel-mobile-close {
+    display: inline-flex;
+  }
+
+  .folder-panel-backdrop {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.48);
+  }
+
+  .mobile-folder-trigger {
+    position: fixed;
+    z-index: 90;
+    left: 12px;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid rgba(100, 116, 139, 0.24);
+    border-radius: 999px;
+    background: #fff;
+    color: #1e293b;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+    font-weight: 600;
+  }
+
+  .folder-panel-mobile-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    color: #475569;
+  }
+
+  .file-manager-shell {
+    width: 100%;
+    min-width: 0;
+    height: 100dvh !important;
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+
+  .file-manager-shell > div:last-child {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .file-manager-toolbar,
+  .file-manager-topbar {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 16px !important;
+  }
+
+  .file-manager-toolbar > div:first-child {
+    min-width: 0;
+  }
+
+  .file-manager-toolbar h2,
+  .file-manager-topbar h2 {
+    overflow-wrap: anywhere;
+    font-size: 20px !important;
+  }
+
+  .file-manager-topbar > div:first-child {
+    flex: 1 1 100%;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px !important;
+  }
+
+  .topbar-search {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .topbar-search input {
+    width: 100% !important;
+    min-width: 0;
+  }
+
+  .topbar-profile-details {
+    display: none !important;
+  }
+
+  .file-manager-list-content {
+    padding: 16px !important;
+    min-width: 0;
+  }
+
+  .file-manager-list-padding {
+    min-width: 0;
+    overflow: auto !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .file-manager-toolbar button {
+    padding: 10px 12px !important;
+    font-size: 12px !important;
+  }
+
+  .topbar-actions {
+    justify-content: space-between;
+  }
+}

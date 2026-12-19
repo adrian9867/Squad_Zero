@@ -46,7 +46,7 @@ export const useAuth = () => {
     localStorage.removeItem('user');
     setUser(null);
     setIsAuthenticated(false);
-    window.location.href = 'http://localhost:5173/';
+    window.location.href = 'https://squad-zero-eight.vercel.app/login';
   }, []);
 
   const checkAuth = useCallback(() => {

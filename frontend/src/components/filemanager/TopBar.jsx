@@ -99,7 +99,7 @@ const TopBar = ({ folderName }) => {
 
     clearTokens();
     localStorage.removeItem('user');
-    window.location.href = 'http://localhost:5173/';
+    window.location.href = 'https://squad-zero-eight.vercel.app/login';
   };
 
   const getUserInitials = () => {
@@ -113,7 +113,7 @@ const TopBar = ({ folderName }) => {
   };
 
   return (
-    <div style={{
+    <div className="file-manager-topbar" style={{
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       padding: '18px 32px',
       backgroundColor: theme.colors.bg.primary,
@@ -133,10 +133,10 @@ const TopBar = ({ folderName }) => {
       </div>
 
       {/* Right - Search + icons + profile */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <div className="topbar-actions" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
 
         {/* Search */}
-        <div style={{
+        <div className="topbar-search" style={{
           display: 'flex', alignItems: 'center', gap: '8px',
           backgroundColor: theme.colors.ui.input, borderRadius: '10px',
           padding: '8px 14px',
@@ -239,7 +239,7 @@ const TopBar = ({ folderName }) => {
 
         {/* Profile + Logout */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{
+          <div className="topbar-profile-details" style={{
             display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '2px'
           }}>
             <span style={{ fontSize: '13px', fontWeight: '600', color: theme.colors.text.primary, transition: 'color 0.3s' }}>

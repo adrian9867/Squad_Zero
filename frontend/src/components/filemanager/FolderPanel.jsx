@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Folder, ChevronDown, ChevronRight, Plus, FolderPlus, Pencil, Trash2, FileText, File } from 'lucide-react';
+import { Folder, ChevronDown, ChevronRight, Plus, FolderPlus, Pencil, Trash2, FileText, File, X } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { workspaceApi } from '@/services/workspaceApi';
 import { getScopedStorageKey, useSupabaseUser } from '@/hooks/useSupabaseUser';
@@ -57,6 +57,7 @@ const resolveTextPayload = (file) => {
 
 const FolderPanel = ({ selectedFolder, onSelectFolder, onSelectFile, onFolderDelete }) => {
  const { theme, isDark } = useTheme();
+  const [mobileOpen, setMobileOpen] = useState(false);
   const { userScope, loading: userLoading } = useSupabaseUser();
   const [folders, setFolders] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -80,6 +81,16 @@ const FolderPanel = ({ selectedFolder, onSelectFolder, onSelectFile, onFolderDel
   const showStatus = (message, type = 'info') => {
     setStatusMessage(message);
     setStatusType(type);
+  };
+
+  const selectFolder = (folder) => {
+    onSelectFolder?.(folder);
+    setMobileOpen(false);
+  };
+
+  const selectFile = (file) => {
+    onSelectFile?.(file);
+    setMobileOpen(false);
   };
 
   const findFolderById = (nodes, folderId) => {
@@ -641,7 +652,7 @@ const FolderPanel = ({ selectedFolder, onSelectFolder, onSelectFile, onFolderDel
               // Don't fire click if this was a drag gesture
               if (isDraggingNode) { isDraggingNode = false; return; }
               if (onSelectFile) {
-                onSelectFile({
+                selectFile({
                   ...fileNode,
                   type: fileNode.file_type || 'FILE',
                   folderId: folder.id,
@@ -677,7 +688,7 @@ const FolderPanel = ({ selectedFolder, onSelectFolder, onSelectFile, onFolderDel
             if (hasChildren) {
               toggleExpand(folder.id);
             }
-            onSelectFolder(folder);
+            selectFolder(folder);
           }}
           style={{
             display: 'flex', alignItems: 'center', gap: '8px',
@@ -741,19 +752,34 @@ const FolderPanel = ({ selectedFolder, onSelectFolder, onSelectFile, onFolderDel
   };
 
   return (
-  <div style={{
-    width: '280px',
-    margin: '0 0 0 8px',
-    backgroundColor: theme.colors.bg.secondary,
-     borderRadius: '16px',
-      display: 'flex',
-      flexDirection: 'column',
-      padding: '20px 0',
-      boxShadow: theme.isDark ? '0 4px 24px rgba(0,0,0,0.3)' : '0 4px 24px rgba(0,0,0,0.08)',
-      height: '100vh',
-      overflowY: 'auto',
-      transition: 'background-color 0.3s, box-shadow 0.3s',
-    }}>
+  <>
+    <button
+      type="button"
+      className="mobile-folder-trigger"
+      onClick={() => setMobileOpen(true)}
+      aria-expanded={mobileOpen}
+      aria-controls="workspace-folder-panel"
+    >
+      <Folder size={17} />
+      <span>Folders</span>
+    </button>
+    {mobileOpen && (
+      <button
+        type="button"
+        className="folder-panel-backdrop"
+        aria-label="Close folders"
+        onClick={() => setMobileOpen(false)}
+      />
+    )}
+    <div
+      id="workspace-folder-panel"
+      className={`folder-panel${mobileOpen ? ' folder-panel--mobile-open' : ''}`}
+      style={{
+        backgroundColor: theme.colors.bg.secondary,
+        boxShadow: theme.isDark ? '0 4px 24px rgba(0,0,0,0.3)' : '0 4px 24px rgba(0,0,0,0.08)',
+        transition: 'background-color 0.3s, box-shadow 0.3s',
+      }}
+    >
 
       <div style={{
         display: 'flex', justifyContent: 'space-between',
@@ -762,6 +788,7 @@ const FolderPanel = ({ selectedFolder, onSelectFolder, onSelectFile, onFolderDel
       }}>
         <span style={{ fontWeight: '700', fontSize: '18px', color: theme.colors.text.primary }}>My Folders</span>
         <div style={{ display: 'flex', gap: '8px' }}>
+          <button className="folder-panel-mobile-close" type="button" onClick={() => setMobileOpen(false)} aria-label="Close folders"><X size={18} /></button>
           <button onClick={() => setShowInput(!showInput)} style={{
             background: 'none', border: 'none', cursor: 'pointer', color: '#6C5DD3'
           }}>
@@ -840,6 +867,7 @@ border: `1px solid ${theme.colors.ui.border}`,
         </div>
       )}
     </div>
+  </>
   );
 };
 

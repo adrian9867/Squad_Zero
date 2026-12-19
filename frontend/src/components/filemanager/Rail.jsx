@@ -21,6 +21,7 @@ const Rail = ({ activeView, setActiveView }) => {
 
   return (
     <div
+      className="app-navigation-rail"
       style={{
         width: '60px',
         height: '100vh',
@@ -33,6 +34,7 @@ const Rail = ({ activeView, setActiveView }) => {
       }}
     >
       <div
+        className="app-rail-logo"
         style={{
           width: '36px',
           height: '36px',
@@ -51,6 +53,7 @@ const Rail = ({ activeView, setActiveView }) => {
       </div>
 
       <div
+        className="app-rail-item"
         onClick={() => {
           navigate('/dashboard');
           setActiveView('home');
@@ -72,6 +75,7 @@ const Rail = ({ activeView, setActiveView }) => {
       </div>
 
       <div
+        className="app-rail-item"
         onClick={() => {
           navigate('/files');
           setActiveView('files');
@@ -95,6 +99,7 @@ const Rail = ({ activeView, setActiveView }) => {
       {navItems.map(({ icon: Icon, path, view }) => (
         <div
           key={path}
+          className="app-rail-item"
           onClick={() => {
             navigate(path);
             setActiveView(view);
@@ -119,6 +124,7 @@ const Rail = ({ activeView, setActiveView }) => {
       {user?.role === 'admin' && (
         <div
           onClick={() => navigate('/admin')}
+          className="app-rail-item"
           style={{
             width: '44px',
             height: '44px',
@@ -137,6 +143,7 @@ const Rail = ({ activeView, setActiveView }) => {
       )}
 
       <div
+          className="app-rail-settings"
         onClick={() => setShowSettings(true)}
         style={{
           marginTop: 'auto',

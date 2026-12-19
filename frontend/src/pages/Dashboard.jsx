@@ -27,7 +27,7 @@ export default function Dashboard() {
     } finally {
       localStorage.removeItem('access_token');
       localStorage.removeItem('user');
-      navigate('/');
+      window.location.href = 'https://squad-zero-eight.vercel.app/login';
     }
   };
 

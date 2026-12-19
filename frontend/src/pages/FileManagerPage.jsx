@@ -194,7 +194,7 @@ const FileManagerPage = ({ activeView, setActiveView }) => {
   );
 
   return (
-    <div style={{
+    <div className={activeView !== 'home' ? 'file-manager-shell file-manager-shell--with-tree' : 'file-manager-shell'} style={{
       display: 'flex',
       height: '100vh',
       overflow: 'hidden',
@@ -229,7 +229,7 @@ const FileManagerPage = ({ activeView, setActiveView }) => {
           </>
         ) : (
           <>
-            <div style={{
+            <div className="file-manager-toolbar" style={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -277,10 +277,10 @@ const FileManagerPage = ({ activeView, setActiveView }) => {
               />
             )}
 
-            <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
+            <div className="file-manager-list-padding" style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
 
               {activeView === 'files' && !selectedFile && (
-                <div style={{ padding: '24px 32px', overflowY: 'auto', flex: 1 }}>
+                <div className="file-manager-list-content" style={{ padding: '24px 32px', overflowY: 'auto', flex: 1 }}>
                   <FileList
                     selectedFolder={selectedFolder}
                     onSelectFile={handleSelectFile}
